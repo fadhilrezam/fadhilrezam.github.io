@@ -291,6 +291,7 @@ const PORTFOLIO = {
       skills: { id: "Kekuatan", en: "Strengths" },
       experience: { id: "Pengalaman", en: "Experience" },
       projects: { id: "Proyek", en: "Projects" },
+      caseStudies: { id: "Studi Kasus", en: "Case Studies" },
       education: { id: "Pendidikan", en: "Education" },
       contact: { id: "Kontak", en: "Contact" }
     },

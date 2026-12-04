@@ -331,12 +331,16 @@
     if (projectsGrid) {
       projectsGrid.innerHTML = p.projects
         .map((pr, i) => {
+          const caseLink = (pr.links || []).find((l) => !/^https?:/.test(l.url));
+          const titleHtml = caseLink
+            ? `<a href="${esc(caseLink.url)}">${esc(pr.title)}</a>`
+            : esc(pr.title);
           return `<article class="project-card reveal">
               <div class="project-card__top">
                 <span class="project-card__index">${String(i + 1).padStart(2, "0")}</span>
                 <span class="project-card__period">${esc(pr.period)}</span>
               </div>
-              <h3 class="project-card__title">${esc(pr.title)}</h3>
+              <h3 class="project-card__title">${titleHtml}</h3>
               <p class="project-card__desc">${esc(t(pr.description))}</p>
               <ul class="project-card__stack">${pr.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
               ${
