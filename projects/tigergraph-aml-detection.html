@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Laundering Detection with TigerGraph &amp; GSQL — Case Study | Fadhil Reza Maulana</title>
+  <meta name="description" content="How I built a graph-based Anti-Money Laundering (AML) transaction detection system using TigerGraph, GSQL, and Python, flagging 6% of monthly transactions." />
+  <meta name="author" content="Fadhil Reza Maulana" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fadhil Reza Maulana" />
+  <meta property="og:title" content="Money Laundering Detection with TigerGraph &amp; GSQL — Case Study" />
+  <meta property="og:description" content="Graph-based AML suspicious transaction detection system using TigerGraph and GSQL for banking and fintech compliance reporting." />
+  <meta property="og:url" content="https://fadhilrezam.github.io/projects/tigergraph-aml-detection.html" />
+  <meta property="og:image" content="https://fadhilrezam.github.io/assets/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Money Laundering Detection with TigerGraph &amp; GSQL — Case Study" />
+  <meta name="twitter:description" content="Graph-based AML suspicious transaction detection system using TigerGraph and GSQL, flagging ~6% of monthly transactions." />
+  <meta name="twitter:image" content="https://fadhilrezam.github.io/assets/og-image.png" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://fadhilrezam.github.io/projects/tigergraph-aml-detection.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DotGothic16&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/article.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://fadhilrezam.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://fadhilrezam.github.io/#projects" },
+            { "@type": "ListItem", "position": 3, "name": "TigerGraph AML Detection", "item": "https://fadhilrezam.github.io/projects/tigergraph-aml-detection.html" }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "Money Laundering Detection System with TigerGraph & GSQL",
+          "description": "Case study on building a graph-based Anti-Money Laundering (AML) suspicious transaction detection system using TigerGraph, GSQL, and Python.",
+          "url": "https://fadhilrezam.github.io/projects/tigergraph-aml-detection.html",
+          "image": "https://fadhilrezam.github.io/assets/og-image.png",
+          "datePublished": "2024-03-31",
+          "dateModified": "2026-12-04",
+          "author": {
+            "@type": "Person",
+            "name": "Fadhil Reza Maulana",
+            "url": "https://fadhilrezam.github.io/"
+          },
+          "keywords": ["TigerGraph", "GSQL", "Anti-Money Laundering", "AML", "Graph Database", "Fraud Detection", "Python"]
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("portfolio-theme");
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="article-topbar">
+    <div class="article-topbar__inner">
+      <a class="article-brand" href="../index.html">
+        <span class="article-brand__mark">FR.</span>
+        <span>Fadhil Reza Maulana</span>
+      </a>
+      <nav class="article-nav" aria-label="Case study navigation">
+        <a href="../index.html#projects">All Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html#projects">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">TigerGraph AML Detection</span>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <p class="article-eyebrow">Case Study · Banking &amp; Fintech Fraud Analytics</p>
+        <h1 class="article-title">Money Laundering Detection System Using TigerGraph &amp; GSQL</h1>
+        <p class="article-subtitle">Designing a graph-based Anti-Money Laundering (AML) transaction monitoring system to uncover hidden multi-hop transfer rings and accelerate compliance reporting.</p>
+        <div class="article-meta">
+          <span>Author: <strong>Fadhil Reza Maulana</strong></span>
+          <span>Period: Jun 2023 – Mar 2024</span>
+          <span>Domain: Banking &amp; Fintech</span>
+        </div>
+        <ul class="article-tags">
+          <li>TigerGraph</li>
+          <li>GSQL</li>
+          <li>Graph Database</li>
+          <li>AML Fraud Detection</li>
+          <li>Python</li>
+          <li>SQL</li>
+        </ul>
+      </header>
+
+      <section class="metrics-grid" aria-label="Key project metrics">
+        <div class="metric-box">
+          <strong class="metric-box__val">~6%</strong>
+          <span class="metric-box__label">Monthly transactions flagged for AML review</span>
+        </div>
+        <div class="metric-box">
+          <strong class="metric-box__val">Multi-Hop</strong>
+          <span class="metric-box__label">Deep-link traversal across accounts &amp; transfers</span>
+        </div>
+        <div class="metric-box">
+          <strong class="metric-box__val">Compliance</strong>
+          <span class="metric-box__label">Actionable alerts for fraud &amp; risk analysts</span>
+        </div>
+      </section>
+
+      <div class="article-body">
+        <h2>The Problem: Why Relational SQL Struggles with Money Laundering</h2>
+        <p>In banking and fintech, money laundering rarely looks like a single oversized transfer. Suspicious actors deliberately split funds across multiple intermediary accounts (<strong>layering</strong> and <strong>smurfing</strong>) or bounce money through circular loops so individual transactions stay below standard reporting thresholds.</p>
+        <p>Detecting these multi-hop patterns in traditional relational databases requires expensive recursive <code>JOIN</code> queries across millions of rows—slowing down investigations and causing compliance teams to miss connected fraud networks.</p>
+
+        <h2>Why Graph Database (TigerGraph &amp; GSQL)?</h2>
+        <p>By modeling financial activity as a <strong>property graph</strong> in TigerGraph, accounts, customers, devices, and transactions become vertices connected by directed edges. Instead of joining massive tables repeatedly, GSQL traverses relationships natively across 3 to 5+ hops in seconds.</p>
+        <ul>
+          <li><strong>Vertices:</strong> Customer, Bank Account, Transaction, Merchant / Counterparty.</li>
+          <li><strong>Edges:</strong> <code>OWNS_ACCOUNT</code>, <code>SENT_TRANSFER</code>, <code>RECEIVED_TRANSFER</code>, <code>SHARES_IDENTIFIER</code>.</li>
+          <li><strong>Graph Attributes:</strong> Transaction amount, timestamp, channel, and rolling frequency windows.</li>
+        </ul>
+
+        <h2>Detection Patterns Implemented in GSQL</h2>
+        <p>Using GSQL accumulators and multi-hop graph traversal, the detection pipeline focused on high-signal Anti-Money Laundering behaviors:</p>
+        <ol>
+          <li><strong>Circular Flow (Round-Tripping):</strong> Identifying funds that leave an origin account, pass through 2–4 intermediary accounts within a short time window, and return to the originator or a linked entity.</li>
+          <li><strong>Fan-In / Fan-Out Structuring:</strong> Spotting mule accounts that rapidly collect small transfers from many unrelated sources and immediately forward the aggregated balance to a single destination.</li>
+          <li><strong>Rapid Pass-Through Velocity:</strong> Flagging accounts where incoming and outgoing balances match within tight time intervals, indicating a shell or mule relay account.</li>
+        </ol>
+
+        <pre><code>// Simplified GSQL pattern: multi-hop pass-through detection
+CREATE QUERY detect_pass_through(DATETIME start_t, DATETIME end_t, DOUBLE min_amt) FOR GRAPH AMLGraph {
+  SumAccum&lt;DOUBLE&gt; @in_total, @out_total;
+  Start = {Account.*};
+
+  Hop1 = SELECT tgt FROM Start:s -(TRANSFER:e)-&gt; Account:tgt
+         WHERE e.tx_time &gt;= start_t AND e.tx_time &lt;= end_t
+         ACCUM tgt.@in_total += e.amount;
+
+  Flagged = SELECT a FROM Hop1:a -(TRANSFER:e)-&gt; Account:dst
+            WHERE e.tx_time &gt;= start_t AND e.tx_time &lt;= end_t
+            ACCUM a.@out_total += e.amount
+            HAVING a.@in_total &gt;= min_amt AND (a.@out_total / a.@in_total) &gt;= 0.85;
+
+  PRINT Flagged[Flagged.id, Flagged.@in_total, Flagged.@out_total];
+}</code></pre>
+
+        <h2>Integration &amp; Compliance Workflow</h2>
+        <p>Graph query results were extracted via Python into structured alert tables for fraud and compliance analysts. Each flagged cluster included the involved account IDs, transaction timestamps, total volume, and hop path so analysts could review suspicious networks without writing queries manually.</p>
+
+        <h2>Impact &amp; Results</h2>
+        <ul>
+          <li>Flagged approximately <strong>6% of monthly transactions</strong> as suspicious for targeted compliance review.</li>
+          <li>Surfaced multi-hop account networks that rule-based single-transaction thresholds previously missed.</li>
+          <li>Provided clearer audit trails and relationship context to support banking compliance reporting.</li>
+        </ul>
+      </div>
+
+      <section class="related-box" aria-labelledby="relatedHeading">
+        <h2 id="relatedHeading">More Case Studies</h2>
+        <div class="related-grid">
+          <a class="related-card" href="nvidia-stock-prediction-mlflow.html">
+            <span class="related-card__title">NVIDIA Stock Price Prediction (MLflow + Docker)</span>
+            <span class="related-card__desc">End-to-end ML pipeline with MLflow model versioning, Streamlit UI, and Docker deployment.</span>
+          </a>
+          <a class="related-card" href="excel-ai-invoice-reconciliation.html">
+            <span class="related-card__title">Excel &amp; AI Invoice Reconciliation Automation</span>
+            <span class="related-card__desc">Cutting 15–50 vehicle maintenance billing turnaround from 2–3 days to under 1 day.</span>
+          </a>
+        </div>
+      </section>
+
+      <aside class="article-cta">
+        <div>
+          <h3>Need help with Data Engineering or Fraud Analytics?</h3>
+          <p>I build real-time data pipelines, graph analytics, and decision dashboards.</p>
+        </div>
+        <a class="article-cta__btn" href="../index.html#contact">Get in Touch</a>
+      </aside>
+    </article>
+  </main>
+</body>
+</html>

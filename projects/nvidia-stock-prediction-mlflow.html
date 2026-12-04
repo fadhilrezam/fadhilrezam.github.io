@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA Stock Price Prediction with MLflow, Streamlit &amp; Docker | Fadhil Reza Maulana</title>
+  <meta name="description" content="End-to-end machine learning deployment case study: predicting NVIDIA stock prices with Python, MLflow model versioning, Streamlit UI, and Docker." />
+  <meta name="author" content="Fadhil Reza Maulana" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Fadhil Reza Maulana" />
+  <meta property="og:title" content="NVIDIA Stock Price Prediction with MLflow, Streamlit &amp; Docker" />
+  <meta property="og:description" content="End-to-end ML pipeline from historical data exploration to MLflow experiment tracking, Streamlit inference, and Docker containerization." />
+  <meta property="og:url" content="https://fadhilrezam.github.io/projects/nvidia-stock-prediction-mlflow.html" />
+  <meta property="og:image" content="https://fadhilrezam.github.io/assets/og-image.png" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NVIDIA Stock Price Prediction with MLflow, Streamlit &amp; Docker" />
+  <meta name="twitter:description" content="End-to-end machine learning deployment using Python, MLflow, Flask, Streamlit, and Docker." />
+  <meta name="twitter:image" content="https://fadhilrezam.github.io/assets/og-image.png" />
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://fadhilrezam.github.io/projects/nvidia-stock-prediction-mlflow.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DotGothic16&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/article.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://fadhilrezam.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://fadhilrezam.github.io/#projects" },
+            { "@type": "ListItem", "position": 3, "name": "NVIDIA Stock Prediction (MLflow)", "item": "https://fadhilrezam.github.io/projects/nvidia-stock-prediction-mlflow.html" }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "headline": "NVIDIA Stock Price Prediction with MLflow, Streamlit & Docker",
+          "description": "End-to-end machine learning deployment workflow using Python, MLflow model versioning, Flask, Streamlit, and Docker.",
+          "url": "https://fadhilrezam.github.io/projects/nvidia-stock-prediction-mlflow.html",
+          "image": "https://fadhilrezam.github.io/assets/og-image.png",
+          "datePublished": "2024-11-30",
+          "dateModified": "2026-12-04",
+          "author": {
+            "@type": "Person",
+            "name": "Fadhil Reza Maulana",
+            "url": "https://fadhilrezam.github.io/"
+          },
+          "keywords": ["NVIDIA Stock Prediction", "MLflow", "Docker", "Streamlit", "Flask", "MLOps", "Python"]
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("portfolio-theme");
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="article-topbar">
+    <div class="article-topbar__inner">
+      <a class="article-brand" href="../index.html">
+        <span class="article-brand__mark">FR.</span>
+        <span>Fadhil Reza Maulana</span>
+      </a>
+      <nav class="article-nav" aria-label="Case study navigation">
+        <a href="../index.html#projects">All Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../index.html#projects">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">NVIDIA Stock Prediction (MLflow)</span>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <p class="article-eyebrow">Case Study · MLOps &amp; End-to-End Model Deployment</p>
+        <h1 class="article-title">NVIDIA Stock Price Prediction with MLflow, Streamlit &amp; Docker</h1>
+        <p class="article-subtitle">Taking a time-series forecasting model beyond Jupyter notebooks into a reproducible, versioned, and containerized web application.</p>
+        <div class="article-meta">
+          <span>Author: <strong>Fadhil Reza Maulana</strong></span>
+          <span>Period: Oct 2024 – Nov 2024</span>
+          <span>Stack: Python · MLflow · Docker · Streamlit</span>
+        </div>
+        <ul class="article-tags">
+          <li>Python</li>
+          <li>MLflow</li>
+          <li>Docker</li>
+          <li>Flask</li>
+          <li>Streamlit</li>
+          <li>MLOps</li>
+        </ul>
+      </header>
+
+      <section class="metrics-grid" aria-label="Key architecture highlights">
+        <div class="metric-box">
+          <strong class="metric-box__val">MLflow</strong>
+          <span class="metric-box__label">Experiment tracking &amp; model registry versioning</span>
+        </div>
+        <div class="metric-box">
+          <strong class="metric-box__val">Docker</strong>
+          <span class="metric-box__label">Consistent, portable runtime environment</span>
+        </div>
+        <div class="metric-box">
+          <strong class="metric-box__val">Streamlit</strong>
+          <span class="metric-box__label">Interactive real-time prediction dashboard</span>
+        </div>
+      </section>
+
+      <div class="article-body">
+        <h2>Project Goal: Productionizing a Forecasting Pipeline</h2>
+        <p>Many machine learning projects stop at a local notebook with no reproducible way to compare experiments, track model versions, or serve predictions to end users. This project demonstrates a clean <strong>end-to-end MLOps workflow</strong> using historical NVIDIA (NVDA) stock price data.</p>
+
+        <h2>System Architecture</h2>
+        <ol>
+          <li><strong>Data Ingestion &amp; Feature Engineering:</strong> Historical OHLCV (Open, High, Low, Close, Volume) data is cleaned and transformed into lag features, rolling moving averages, and volatility indicators.</li>
+          <li><strong>Experiment Tracking &amp; Versioning (MLflow):</strong> Every training run logs hyperparameters, evaluation metrics (RMSE, MAE), and serialized model artifacts into MLflow so the best-performing model can be promoted reliably.</li>
+          <li><strong>Inference Service (Flask / Python):</strong> Loads the registered model artifact from MLflow for consistent predictions without retraining.</li>
+          <li><strong>Interactive Frontend (Streamlit):</strong> Lets users inspect historical trends and trigger real-time forecasts from a clean web interface.</li>
+          <li><strong>Containerization (Docker):</strong> Packages dependencies, runtime configuration, and the app into a single Docker image for one-command deployment.</li>
+        </ol>
+
+        <h2>Why This Stack Matters for Real Teams</h2>
+        <ul>
+          <li><strong>Reproducibility:</strong> MLflow eliminates "which notebook produced this pickle file?" confusion when iterating on models.</li>
+          <li><strong>Portability:</strong> Docker ensures the app runs identically on a developer laptop, cloud VM, or container platform.</li>
+          <li><strong>Fast Stakeholder Feedback:</strong> Streamlit turns model outputs into an interactive visual tool that non-technical stakeholders can test immediately.</li>
+        </ul>
+
+        <p>Explore the source repositories on <a href="https://github.com/fadhilrezam" target="_blank" rel="noopener"><strong>GitHub (@fadhilrezam)</strong></a>.</p>
+      </div>
+
+      <section class="related-box" aria-labelledby="relatedHeading">
+        <h2 id="relatedHeading">More Case Studies</h2>
+        <div class="related-grid">
+          <a class="related-card" href="tigergraph-aml-detection.html">
+            <span class="related-card__title">Money Laundering Detection (TigerGraph &amp; GSQL)</span>
+            <span class="related-card__desc">Graph-based AML system flagging ~6% of monthly transactions for banking compliance.</span>
+          </a>
+          <a class="related-card" href="excel-ai-invoice-reconciliation.html">
+            <span class="related-card__title">Excel &amp; AI Invoice Reconciliation Automation</span>
+            <span class="related-card__desc">Cutting 15–50 vehicle maintenance billing turnaround from 2–3 days to under 1 day.</span>
+          </a>
+        </div>
+      </section>
+
+      <aside class="article-cta">
+        <div>
+          <h3>Looking to deploy ML models or analytics dashboards?</h3>
+          <p>Let's discuss your data pipeline, model versioning, or reporting needs.</p>
+        </div>
+        <a class="article-cta__btn" href="../index.html#contact">Get in Touch</a>
+      </aside>
+    </article>
+  </main>
+</body>
+</html>

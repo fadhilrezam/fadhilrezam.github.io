@@ -342,7 +342,10 @@
               ${
                 pr.links && pr.links.length
                   ? `<div class="project-card__links">${pr.links
-                      .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${icon(l.icon)} ${esc(l.label)}</a>`)
+                      .map((l) => {
+                        const ext = /^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : "";
+                        return `<a href="${esc(l.url)}"${ext}>${icon(l.icon)} ${esc(l.label)}</a>`;
+                      })
                       .join("")}</div>`
                   : ""
               }

@@ -173,6 +173,18 @@ const PORTFOLIO = {
   },
   projects: [
     {
+      title: "Excel & AI Invoice Reconciliation Automation",
+      period: "Aug 2025 – Present",
+      description: {
+        id: "Alur kerja invoicing dan rekonsiliasi RAB/BOQ berbasis Excel (formula-driven, AI-assisted) untuk penagihan 15–50 kendaraan per siklus, memangkas waktu proses dari 2–3 hari menjadi di bawah 1 hari.",
+        en: "Formula-driven Excel and AI-assisted RAB/BOQ invoice reconciliation workflow for 15–50 vehicle units per billing cycle, cutting turnaround from 2–3 days to under 1 day."
+      },
+      stack: ["Excel Automation", "AI Workflow", "RAB / BOQ", "Cost Control"],
+      links: [
+        { label: "Case Study", url: "projects/excel-ai-invoice-reconciliation.html", icon: "external" }
+      ]
+    },
+    {
       title: "NVIDIA Stock Price Prediction",
       period: "Oct 2024 – Nov 2024",
       description: {
@@ -181,8 +193,8 @@ const PORTFOLIO = {
       },
       stack: ["Python", "MLflow", "Docker", "Flask", "Streamlit"],
       links: [
-        { label: "GitHub", url: "https://github.com/fadhilrezam", icon: "github" },
-        { label: "Demo", url: "https://github.com/fadhilrezam", icon: "external" }
+        { label: "Case Study", url: "projects/nvidia-stock-prediction-mlflow.html", icon: "external" },
+        { label: "GitHub", url: "https://github.com/fadhilrezam", icon: "github" }
       ]
     },
     {
@@ -193,7 +205,9 @@ const PORTFOLIO = {
         en: "A graph-based suspicious transaction detection system using the TigerGraph graph database and GSQL. Flagging roughly 6% of transactions as fraudulent monthly and surfacing actionable insights for fraud prevention."
       },
       stack: ["TigerGraph", "GSQL", "Graph Database", "Python"],
-      links: []
+      links: [
+        { label: "Case Study", url: "projects/tigergraph-aml-detection.html", icon: "external" }
+      ]
     },
     {
       title: "HomeSpot Reporting Dashboard",
