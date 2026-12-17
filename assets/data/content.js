@@ -14,8 +14,10 @@ const PORTFOLIO = {
     initials: "FR",
     name: "Fadhil Reza Maulana",
     roles: [
-      { id: "Data & Analytics Professional", en: "Data & Analytics Professional" },
-      { id: "Business Operations Specialist", en: "Business Operations Specialist" }
+      {
+        id: "Business Analytics | Business Operations Specialist | Data & Automation",
+        en: "Business Analytics | Business Operations Specialist | Data & Automation"
+      }
     ],
     tagline: {
       id: "Menggabungkan keahlian data teknis dengan pengetahuan operasional dan cost control untuk mengubah pertanyaan bisnis menjadi insight yang dapat ditindaklanjuti.",
@@ -51,49 +53,34 @@ const PORTFOLIO = {
   },
 
   /* ------------------------------------------------- core strengths / keahlian */
-  skillsHeading: { id: "Kekuatan Utama", en: "Core Strengths" },
+  skillsHeading: { id: "Technical & Operational Skills", en: "Technical & Operational Skills" },
   skills: [
     {
       group: { id: "Data Analytics & BI", en: "Data Analytics & BI" },
       items: [
         "SQL",
         "Python",
-        "Streamlit",
-        "Tableau"
+        "Streamlit"
       ]
     },
     {
-      group: { id: "Data Engineering", en: "Data Engineering" },
+      group: { id: "Data Engineering & Applied ML", en: "Data Engineering & Applied ML" },
       items: [
-        "Kafka (Real-time Streaming)",
-        "ETL / ELT Pipelines",
-        "PostgreSQL",
-        "MySQL",
-        "Docker",
-        "Git"
+        "Real-Time Pipelines (Kafka)",
+        "Databases (PostgreSQL, MySQL)",
+        "Applied Machine Learning",
+        "Fraud & AML Detection (TigerGraph/GSQL)"
       ]
     },
     {
-      group: { id: "ML dan AI", en: "ML and AI" },
+      group: { id: "Business Operations & AI Productivity", en: "Business Operations & AI Productivity" },
       items: [
-        "TigerGraph / GSQL",
-        "AML Transaction Detection",
-        "Scikit-learn",
-        "TensorFlow",
-        "MLflow",
-        "Computer Vision",
-        "Flask Deployment"
-      ]
-    },
-    {
-      group: { id: "Business Operations & Procurement", en: "Business Operations & Procurement" },
-      items: [
-        "RAB Cost Estimation",
-        "Invoice-to-RAB Reconciliation",
-        "Excel Automation",
+        "Operations Administration",
+        "Cost Estimation",
+        "Contract Administration",
+        "Invoice Reconciliation",
         "Tender Documentation",
-        "Contract Compliance",
-        "Progress Reporting"
+        "AI-Assisted Workflow Automation"
       ]
     }
   ],
