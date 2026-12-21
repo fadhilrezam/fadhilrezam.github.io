@@ -1,29 +1,59 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem("color-scheme") || localStorage.getItem("portfolio-theme");
+        if (s === "light" || s === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (_) {}
+    })();
+  </script>
   <title>404 — Page Not Found | Fadhil Reza Maulana</title>
   <meta name="robots" content="noindex, follow" />
   <meta name="theme-color" content="#0a0a0a" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=DotGothic16&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/style.css" />
   <link rel="stylesheet" href="/assets/css/article.css" />
-  <script>
-    (function () {
-      try {
-        var theme = localStorage.getItem("portfolio-theme");
-        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
-      } catch (_) {}
-    })();
-  </script>
 </head>
 <body>
-  <main class="article-wrap" style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center;">
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="/" aria-label="Fadhil Reza Maulana">
+        <span class="brand__mark">FR.</span>
+        <span class="brand__name">Fadhil Reza Maulana</span>
+      </a>
+      <div class="topbar__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <span data-theme-label>Theme</span>
+        </button>
+        <a class="topbar__cta" href="/">Back to Portfolio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap" style="min-height: 75vh; display: flex; flex-direction: column; justify-content: center;">
     <p class="article-eyebrow">Error 404</p>
     <h1 class="article-title">Page not found</h1>
     <p class="article-subtitle">The page you are looking for does not exist or has been moved.</p>
     <p><a class="article-cta__btn" href="/">Back to Portfolio</a></p>
   </main>
+
+  <script src="/assets/js/theme.js" defer></script>
 </body>
 </html>

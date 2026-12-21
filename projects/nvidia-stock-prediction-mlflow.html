@@ -1,8 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem("color-scheme") || localStorage.getItem("portfolio-theme");
+        if (s === "light" || s === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+      } catch (_) {}
+    })();
+  </script>
   <title>NVIDIA Stock Price Prediction with MLflow, Streamlit &amp; Docker | Fadhil Reza Maulana</title>
   <meta name="description" content="End-to-end machine learning deployment case study: predicting NVIDIA stock prices with Python, MLflow model versioning, Streamlit UI, and Docker." />
   <meta name="author" content="Fadhil Reza Maulana" />
@@ -26,7 +37,7 @@
   <link rel="canonical" href="https://fadhilrezam.github.io/projects/nvidia-stock-prediction-mlflow.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DotGothic16&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=DotGothic16&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/article.css" />
 
@@ -61,24 +72,38 @@
     }
   </script>
 
-  <script>
-    (function () {
-      try {
-        var theme = localStorage.getItem("portfolio-theme");
-        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
-      } catch (_) {}
-    })();
-  </script>
 </head>
 <body>
-  <header class="article-topbar">
-    <div class="article-topbar__inner">
-      <a class="article-brand" href="../index.html">
-        <span class="article-brand__mark">FR.</span>
-        <span>Fadhil Reza Maulana</span>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="../index.html" aria-label="Fadhil Reza Maulana">
+        <span class="brand__mark">FR.</span>
+        <span class="brand__name">Fadhil Reza Maulana</span>
       </a>
-      <nav class="article-nav" aria-label="Case study navigation">
-        <a href="../index.html#projects">All Projects</a>
+      <nav class="topbar__nav" aria-label="Case study navigation">
+        <a href="index.html">All Case Studies</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <span data-theme-label>Theme</span>
+        </button>
+        <a class="topbar__cta" href="../index.html#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="container">
+      <nav class="article-nav-mobile" aria-label="Case study quick links">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Case Studies</a>
         <a href="../index.html#experience">Experience</a>
         <a href="../index.html#contact">Contact</a>
       </nav>
@@ -149,7 +174,7 @@
           <li><strong>Fast Stakeholder Feedback:</strong> Streamlit turns model outputs into an interactive visual tool that non-technical stakeholders can test immediately.</li>
         </ul>
 
-        <p>Explore the source repositories on <a href="https://github.com/fadhilrezam" target="_blank" rel="noopener"><strong>GitHub (@fadhilrezam)</strong></a>.</p>
+        <p>Explore the source repositories on <a href="https://github.com/fadhilrezam" target="_blank" rel="noopener noreferrer"><strong>GitHub (@fadhilrezam)</strong></a>.</p>
       </div>
 
       <section class="related-box" aria-labelledby="relatedHeading">
@@ -175,5 +200,6 @@
       </aside>
     </article>
   </main>
+  <script src="../assets/js/theme.js" defer></script>
 </body>
 </html>

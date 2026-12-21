@@ -13,6 +13,14 @@ const PORTFOLIO = {
   profile: {
     initials: "FR",
     name: "Fadhil Reza Maulana",
+    eyebrow: {
+      id: "Business Analytics | Business Operations Specialist | Data & Automation",
+      en: "Business Analytics | Business Operations Specialist | Data & Automation"
+    },
+    headline: {
+      id: "Mengubah data operasional & finansial menjadi keputusan yang lebih cepat dan akurat.",
+      en: "Turning operational & financial data into faster, reliable decisions."
+    },
     roles: [
       {
         id: "Business Analytics | Business Operations Specialist | Data & Automation",
@@ -20,8 +28,8 @@ const PORTFOLIO = {
       }
     ],
     tagline: {
-      id: "Menggabungkan keahlian data teknis dengan pengetahuan operasional dan cost control untuk mengubah pertanyaan bisnis menjadi insight yang dapat ditindaklanjuti.",
-      en: "Combining technical data skills with operational and cost-control knowledge to turn business questions into actionable insight."
+      id: "Profesional data dengan 2+ tahun pengalaman di perbankan & fintech (pipeline real-time Kafka, deteksi fraud AML TigerGraph, dashboard Streamlit) serta operasional bisnis (RAB/BOQ & otomatisasi invoice berbasis AI).",
+      en: "Data professional with 2+ years in banking & fintech (real-time Kafka pipelines, TigerGraph AML fraud detection, Streamlit dashboards) and hands-on business operations (RAB/BOQ cost control & AI-assisted invoice automation)."
     },
     location: "Bandung, Indonesia",
     email: "fadhilrezam@gmail.com",
@@ -45,10 +53,10 @@ const PORTFOLIO = {
     },
     paragraphs: [],
     stats: [
-      { value: "2+", label: { id: "Tahun pengalaman data", en: "Years of data experience" } },
-      { value: "6%", label: { id: "Transaksi bulanan ditandai (AML)", en: "Monthly transactions flagged (AML)" } },
+      { value: { id: "2+ thn", en: "2+ yrs" }, label: { id: "Pengalaman data perbankan & fintech", en: "Banking & fintech data experience" } },
+      { value: "~6%", label: { id: "Transaksi bulanan ditandai (AML)", en: "Monthly transactions flagged (AML)" } },
       { value: "50%", label: { id: "Latensi pengiriman data lebih rendah", en: "Lower data delivery latency" } },
-      { value: "15-50", label: { id: "Kendaraan per siklus invoice", en: "Vehicles billed per cycle" } }
+      { value: { id: "< 1 hari", en: "< 1 day" }, label: { id: "Siklus billing 15–50 kendaraan", en: "Billing cycle for 15–50 vehicles" } }
     ]
   },
 
@@ -76,7 +84,7 @@ const PORTFOLIO = {
       group: { id: "Business Operations & AI Productivity", en: "Business Operations & AI Productivity" },
       items: [
         "Operations Administration",
-        "Cost Estimation",
+        "Cost Estimation (RAB / BOQ)",
         "Contract Administration",
         "Invoice Reconciliation",
         "Tender Documentation",
@@ -95,8 +103,8 @@ const PORTFOLIO = {
       location: "Bandung, Indonesia",
       status: { id: "Posisi Aktif", en: "Current Role" },
       scope: {
-        id: "Dokumentasi tender, estimasi biaya (RAB/BOQ), rekonsiliasi invoice, dan pelaporan progres — dipercepat dengan otomatisasi Excel dan AI.",
-        en: "Tender documentation, cost estimation (RAB/BOQ), invoice reconciliation, and progress reporting — accelerated with Excel automation and AI."
+        id: "Dokumentasi tender, estimasi biaya (RAB/BOQ), rekonsiliasi invoice, dan pelaporan progres yang dipercepat dengan otomatisasi Excel dan AI.",
+        en: "Tender documentation, cost estimation (RAB/BOQ), invoice reconciliation, and progress reporting accelerated with Excel automation and AI."
       },
       tags: ["Tender", "RAB", "BOQ", "Invoice Reconciliation", "Progress Reporting", "Excel Automation", "AI Workflow"],
       bullets: [
@@ -112,8 +120,8 @@ const PORTFOLIO = {
         },
         {
           lead: { id: "Merancang alur kerja invoicing dan rekonsiliasi berbasis Excel (formula-driven, AI-assisted)", en: "Engineered an Excel-based invoicing and reconciliation workflow (formula-driven, AI-assisted)" },
-          id: "untuk penagihan pemeliharaan kendaraan bermotor **15-50 unit (satu invoice per unit) per billing**, mempersingkat waktu proses dari **2-3 hari menjadi di bawah 1 hari** dengan error minimal.",
-          en: "for motor vehicle maintenance billing of **15-50 vehicles (one invoice each) per billing**, cutting turnaround from **2-3 days to under 1 day** with minimal errors."
+          id: "untuk penagihan pemeliharaan kendaraan bermotor **15–50 unit (satu invoice per unit) per billing**, mempersingkat waktu proses dari **2–3 hari menjadi di bawah 1 hari** dengan error minimal.",
+          en: "for motor vehicle maintenance billing of **15–50 vehicles (one invoice each) per billing**, cutting turnaround from **2–3 days to under 1 day** with minimal errors."
         },
         {
           lead: { id: "Memanfaatkan AI di seluruh pengembangan dokumen dan cross-checking", en: "Leverage AI across document development and cross-checking" },
@@ -153,18 +161,21 @@ const PORTFOLIO = {
   ],
 
   /* ------------------------------------------------------------------ proyek */
-  projectsHeading: { id: "Proyek Pilihan", en: "Featured Projects" },
+  projectsHeading: { id: "Studi Kasus Pilihan", en: "Featured Case Studies" },
   projectsSub: {
-    id: "Beberapa sistem dan model yang saya bangun dari nol, mulai dari eksplorasi data hingga deployment.",
-    en: "Systems and models I built from scratch, from data exploration all the way to deployment."
+    id: "Tiga sistem end-to-end lengkap dengan arsitektur dan metrik dampak, diikuti proyek analitik & ML lainnya.",
+    en: "Three end-to-end systems with full architecture breakdowns and impact metrics, followed by other analytics & ML builds."
   },
+  otherProjectsHeading: { id: "Proyek Lainnya", en: "Other Projects" },
   projects: [
     {
       title: "Excel & AI Invoice Reconciliation Automation",
       period: "Aug 2025 – Present",
+      featured: true,
+      diagram: "invoice",
       description: {
-        id: "Alur kerja invoicing dan rekonsiliasi RAB/BOQ berbasis Excel (formula-driven, AI-assisted) untuk penagihan 15–50 kendaraan per siklus, memangkas waktu proses dari 2–3 hari menjadi di bawah 1 hari.",
-        en: "Formula-driven Excel and AI-assisted RAB/BOQ invoice reconciliation workflow for 15–50 vehicle units per billing cycle, cutting turnaround from 2–3 days to under 1 day."
+        id: "Alur kerja invoicing dan rekonsiliasi RAB/BOQ berbasis Excel (formula-driven, AI-assisted) untuk penagihan **15–50 kendaraan** per siklus, memangkas waktu proses dari **2–3 hari menjadi di bawah 1 hari**.",
+        en: "Formula-driven Excel and AI-assisted RAB/BOQ invoice reconciliation workflow for **15–50 vehicle units** per billing cycle, cutting turnaround from **2–3 days to under 1 day**."
       },
       stack: ["Excel Automation", "AI Workflow", "RAB / BOQ", "Cost Control"],
       links: [
@@ -172,11 +183,27 @@ const PORTFOLIO = {
       ]
     },
     {
+      title: "Money Laundering Detection System",
+      period: "Jun 2023 – Mar 2024",
+      featured: true,
+      diagram: "aml",
+      description: {
+        id: "Sistem deteksi transaksi mencurigakan berbasis graph database TigerGraph menggunakan GSQL, menandai sekitar **6% transaksi bulanan** sebagai fraudulent untuk compliance.",
+        en: "Graph-based suspicious transaction detection system using TigerGraph and GSQL, flagging roughly **6% of monthly transactions** as fraudulent for compliance reporting."
+      },
+      stack: ["TigerGraph", "GSQL", "Graph Database", "Python"],
+      links: [
+        { label: "Case Study", url: "projects/tigergraph-aml-detection.html", icon: "external" }
+      ]
+    },
+    {
       title: "NVIDIA Stock Price Prediction",
       period: "Oct 2024 – Nov 2024",
+      featured: true,
+      diagram: "mlflow",
       description: {
-        id: "Solusi end-to-end untuk memprediksi harga saham NVIDIA menggunakan data historis, dengan MLflow untuk versioning model. Model dideploy memakai Streamlit dan dikontainisasi dengan Docker.",
-        en: "An end-to-end solution for predicting NVIDIA stock prices from historical data, with MLflow for model versioning. Deployed via Streamlit for real-time predictions and containerized with Docker."
+        id: "Solusi end-to-end prediksi harga saham NVIDIA dari data historis, dengan **MLflow** untuk versioning model, antarmuka **Streamlit**, dan kontainerisasi **Docker**.",
+        en: "End-to-end NVIDIA stock forecasting pipeline with **MLflow** model versioning, real-time **Streamlit** interface, and **Docker** containerization."
       },
       stack: ["Python", "MLflow", "Docker", "Flask", "Streamlit"],
       links: [
@@ -185,52 +212,44 @@ const PORTFOLIO = {
       ]
     },
     {
-      title: "Money Laundering Detection System",
-      period: "Jun 2023 – Mar 2024",
-      description: {
-        id: "Sistem deteksi transaksi mencurigakan berbasis graph database TigerGraph menggunakan query language GSQL. Menandai sekitar 6% transaksi sebagai fraudulent setiap bulan dan menyajikan insight untuk pencegahan fraud.",
-        en: "A graph-based suspicious transaction detection system using the TigerGraph graph database and GSQL. Flagging roughly 6% of transactions as fraudulent monthly and surfacing actionable insights for fraud prevention."
-      },
-      stack: ["TigerGraph", "GSQL", "Graph Database", "Python"],
-      links: [
-        { label: "Case Study", url: "projects/tigergraph-aml-detection.html", icon: "external" }
-      ]
-    },
-    {
       title: "HomeSpot Reporting Dashboard",
       period: "Jan 2023 – Jan 2024",
+      featured: false,
       description: {
-        id: "Dashboard reporting interaktif untuk melacak traffic website, engagement pengguna, dan aktivitas developer. Data disiapkan dengan SQL & Python, lalu dideploy sebagai aplikasi Streamlit.",
-        en: "An interactive reporting dashboard tracking website traffic, user engagement, and developer activity. Data prepared with SQL and Python, deployed as a Streamlit app."
+        id: "Dashboard reporting interaktif untuk melacak traffic website, engagement pengguna, dan aktivitas developer dengan SQL, Python, dan Streamlit.",
+        en: "Interactive reporting dashboard tracking website traffic, user engagement, and developer activity built with SQL, Python, and Streamlit."
       },
       stack: ["SQL", "Python", "Streamlit"],
       links: []
     },
     {
-      title: "Rice Plant Disease Detection",
-      period: "2022",
-      description: {
-        id: "Aplikasi web untuk mendeteksi penyakit pada tanaman padi menggunakan TensorFlow, dengan prediksi real-time melalui antarmuka Streamlit.",
-        en: "A web application detecting rice plant diseases using TensorFlow, with real-time predictions through a Streamlit interface."
-      },
-      stack: ["Python", "TensorFlow", "Streamlit", "Image Classification"],
-      links: []
-    },
-    {
       title: "Airline Passenger Satisfaction",
       period: "2022",
+      featured: false,
       description: {
-        id: "Model klasifikasi untuk memprediksi tingkat kepuasan penumpang pesawat menggunakan Gradient Boosting, dengan akurasi mencapai **95%**.",
-        en: "A classification model predicting airline passenger satisfaction using Gradient Boosting, reaching **95% accuracy**."
+        id: "Model klasifikasi untuk memprediksi tingkat kepuasan penumpang pesawat menggunakan Gradient Boosting, mencapai akurasi **95%**.",
+        en: "Classification model predicting airline passenger satisfaction using Gradient Boosting, reaching **95% accuracy**."
       },
       stack: ["Python", "Scikit-learn", "Gradient Boosting"],
       links: []
     },
     {
+      title: "Rice Plant Disease Detection",
+      period: "2022",
+      featured: false,
+      description: {
+        id: "Aplikasi web untuk mendeteksi penyakit pada tanaman padi menggunakan TensorFlow dengan prediksi real-time melalui Streamlit.",
+        en: "Web application detecting rice plant diseases using TensorFlow with real-time predictions through a Streamlit interface."
+      },
+      stack: ["Python", "TensorFlow", "Streamlit"],
+      links: []
+    },
+    {
       title: "Telco Customer Churn",
       period: "2022",
+      featured: false,
       description: {
-        id: "Pemodelan churn pelanggan telekomunikasi menggunakan Artificial Neural Network (ANN) untuk mengidentifikasi pelanggan berisiko tinggi berhenti, dengan akurasi **74%**.",
+        id: "Pemodelan churn pelanggan telekomunikasi menggunakan Artificial Neural Network (ANN) untuk mengidentifikasi risiko churn, dengan akurasi **74%**.",
         en: "Telecom customer churn modeling using an Artificial Neural Network (ANN) to identify high-risk customers, with **74% accuracy**."
       },
       stack: ["Python", "ANN", "TensorFlow", "Scikit-learn"],
@@ -248,9 +267,8 @@ const PORTFOLIO = {
         id: "Bachelor of Telecommunication Engineering",
         en: "Bachelor of Telecommunication Engineering"
       },
-      // TODO: isi tahun lulus bila ada, mis. "2016 – 2020"
       period: "",
-      detail: { id: "Indeks Prestasi: 3.69", en: "GPA: 3.69" }
+      detail: { id: "IPK: 3.69", en: "GPA: 3.69" }
     }
   ],
 
@@ -258,8 +276,8 @@ const PORTFOLIO = {
   certHeading: { id: "Sertifikasi", en: "Certifications" },
   certifications: [
     { name: "TigerGraph Associate", issuer: "TigerGraph", year: "2023" },
-    { name: "Data Science Professional", issuer: "IBM", year: "—" },
-    { name: "Full Time Data Science", issuer: "Hacktiv8", year: "—" }
+    { name: "Data Science Professional", issuer: "IBM", year: "" },
+    { name: "Full Time Data Science", issuer: "Hacktiv8", year: "" }
   ],
 
   /* ---------------------------------------------------------------- kontak */
@@ -275,7 +293,7 @@ const PORTFOLIO = {
     nav: {
       home: { id: "Beranda", en: "Home" },
       about: { id: "Tentang", en: "About" },
-      skills: { id: "Kekuatan", en: "Strengths" },
+      skills: { id: "Keahlian", en: "Skills" },
       experience: { id: "Pengalaman", en: "Experience" },
       projects: { id: "Proyek", en: "Projects" },
       caseStudies: { id: "Studi Kasus", en: "Case Studies" },
@@ -287,9 +305,8 @@ const PORTFOLIO = {
         id: "Terbuka untuk peluang baru",
         en: "Open to new opportunities"
       },
-      ctaProject: { id: "Lihat Proyek", en: "View Projects" },
-      ctaContact: { id: "Hubungi Saya", en: "Get in Touch" },
-      scroll: { id: "gulir ke bawah", en: "scroll down" }
+      ctaProject: { id: "Lihat Studi Kasus", en: "View Case Studies" },
+      ctaContact: { id: "Hubungi Saya", en: "Get in Touch" }
     },
     about: {
       downloadCv: { id: "Unduh CV", en: "Download CV" },
@@ -318,17 +335,17 @@ const PORTFOLIO = {
         id: "Mohon lengkapi nama, email, dan pesan.",
         en: "Please fill in your name, email, and message."
       },
+      invalidEmail: {
+        id: "Mohon masukkan alamat email yang valid.",
+        en: "Please enter a valid email address."
+      },
       fallback: {
-        id: "Form belum dikonfigurasi — pesan Anda akan dibuka di aplikasi email.",
-        en: "Form is not configured yet — your message will open in your email app."
+        id: "Membuka aplikasi email Anda untuk mengirim pesan secara langsung.",
+        en: "Opening your email client to send your message directly."
       },
       orEmail: { id: "atau langsung kirim ke", en: "or email me at" },
       whatsapp: { id: "WhatsApp", en: "WhatsApp" },
       location: { id: "Lokasi", en: "Location" }
-    },
-    theme: {
-      dark: { id: "mode gelap.", en: "dark mode." },
-      light: { id: "mode terang.", en: "light mode." }
     },
     footer: {
       rights: { id: "Semua hak dilindungi.", en: "All rights reserved." },

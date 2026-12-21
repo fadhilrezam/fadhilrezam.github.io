@@ -1,8 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem("color-scheme") || localStorage.getItem("portfolio-theme");
+        if (s === "light" || s === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+        }
+        var lang = localStorage.getItem("portfolio-lang");
+        if (lang === "id" || lang === "en") document.documentElement.lang = lang;
+      } catch (_) {}
+    })();
+  </script>
   <title>Fadhil Reza Maulana — Business Analytics | Business Operations Specialist | Data &amp; Automation</title>
   <meta name="description" content="Fadhil Reza Maulana — Data &amp; Analytics Professional &amp; Business Operations Specialist. Real-time pipelines, fraud detection, ML deployment, dashboards &amp; RAB." />
   <meta name="author" content="Fadhil Reza Maulana" />
@@ -32,13 +45,13 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=DotGothic16&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=DotGothic16&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://fadhilrezam.github.io/" />
 
-  <!-- Structured Data (JSON-LD) for Google Rich Understanding -->
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -89,7 +102,6 @@
             "AML Fraud Detection",
             "Machine Learning",
             "Streamlit",
-            "Tableau",
             "Docker",
             "Business Operations",
             "RAB Cost Estimation",
@@ -120,218 +132,248 @@
       ]
     }
   </script>
-
-  <script>
-    // Terapkan tema & bahasa sebelum paint agar tidak ada flash.
-    (function () {
-      try {
-        var theme = localStorage.getItem("portfolio-theme");
-        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
-        var lang = localStorage.getItem("portfolio-lang");
-        if (lang === "id" || lang === "en") document.documentElement.lang = lang;
-      } catch (_) {}
-    })();
-  </script>
 </head>
 <body>
   <a class="skip-link" href="#hero" data-i18n="skip">Skip to main content</a>
 
   <!-- ================= TOPBAR ================= -->
   <header class="topbar" id="topbar">
-    <a class="brand" href="#hero" aria-label="Fadhil Reza Maulana">
-      <span class="brand__mark" data-brand-initials>FR.</span>
-      <span class="brand__name" data-brand-name>Fadhil Reza Maulana</span>
-    </a>
+    <div class="container topbar__inner">
+      <a class="brand" href="#hero" aria-label="Fadhil Reza Maulana">
+        <span class="brand__mark" data-brand-initials>FR.</span>
+        <span class="brand__name" data-brand-name>Fadhil Reza Maulana</span>
+      </a>
 
-    <div class="topbar__actions">
-      <a href="#contact" class="topbar__cta" data-i18n="hero.ctaContact">Get in Touch</a>
+      <nav class="topbar__nav" id="desktopNav" aria-label="Primary navigation">
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="projects/" data-i18n="nav.caseStudies">Case Studies</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+      </nav>
 
-      <button class="lang-switch mobile-only" type="button" data-lang-toggle aria-label="Ganti bahasa">
-        <span data-lang-opt="id">ID</span>
-        <span class="lang-switch__sep">/</span>
-        <span data-lang-opt="en">EN</span>
-      </button>
+      <div class="topbar__actions">
+        <button class="lang-switch" type="button" data-lang-toggle aria-label="Ganti bahasa ke Indonesia">
+          <span data-lang-opt="id">ID</span>
+          <span class="lang-switch__sep" aria-hidden="true">/</span>
+          <span data-lang-opt="en" class="is-active">EN</span>
+        </button>
 
-      <button class="theme-toggle mobile-only" type="button" data-theme-toggle aria-label="Ganti tema">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-        </svg>
-      </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <span data-theme-label>Theme</span>
+        </button>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
-        <span></span><span></span><span></span>
-      </button>
+        <a href="#contact" class="topbar__cta" data-i18n="hero.ctaContact">Get in Touch</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ================= NAVIGASI VERTIKAL ================= -->
-  <aside class="rail" id="rail">
-    <nav class="rail__menu" id="navMenu" aria-label="Navigasi utama">
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" id="navMenu" aria-label="Mobile navigation">
       <a href="#hero" data-i18n="nav.home">Home</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="projects/" data-i18n="nav.caseStudies">Case Studies</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#skills" data-i18n="nav.skills">Skills</a>
       <a href="#experience" data-i18n="nav.experience">Experience</a>
-      <a href="#education" data-i18n="nav.education">Education</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#about" data-i18n="nav.about">About</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-  </aside>
-
-  <!-- ================= KONTROL TEMA & BAHASA (DESKTOP) ================= -->
-  <div class="side-tools" aria-label="Preferensi tampilan">
-    <button class="side-tool lang-switch" type="button" data-lang-toggle aria-label="Ganti bahasa">
-      <span data-lang-opt="id">ID</span>
-      <span class="lang-switch__sep">/</span>
-      <span data-lang-opt="en">EN</span>
-    </button>
-    <button class="side-tool theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema">
-      <span data-theme-label>light mode.</span>
-    </button>
   </div>
 
   <main>
     <!-- ================= HERO ================= -->
-    <section class="hero" id="hero">
-      <div class="container hero__inner">
-        <p class="hero__badge reveal">
-          <span class="dot" aria-hidden="true"></span>
-          <span data-i18n="hero.available">Open to new opportunities</span>
-        </p>
+    <section class="hero" id="hero" tabindex="-1">
+      <div class="container">
+        <div class="hero__inner">
+          <p class="hero__badge">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="hero.available">Open to new opportunities</span>
+            <span aria-hidden="true">·</span>
+            <span id="heroLocation">Bandung, Indonesia</span>
+          </p>
 
-        <p class="hero__name" data-brand-name>Fadhil Reza Maulana</p>
+          <p class="hero__eyebrow" id="heroEyebrow">Business Analytics | Business Operations Specialist | Data &amp; Automation</p>
 
-        <h1 class="hero__display reveal">
-          <span id="heroRolePrimary">Business Analytics | Business Operations Specialist | Data &amp; Automation</span>
-          <span class="hero__display-sub" id="heroRoleSecondary" hidden></span>
-        </h1>
+          <h1 class="hero__display" id="heroHeadline">Turning operational &amp; financial data into faster, reliable decisions.</h1>
 
-        <p class="hero__tagline reveal" id="heroTagline">Combining technical data skills with operational and cost-control knowledge to turn business questions into actionable insight.</p>
+          <p class="hero__tagline" id="heroTagline">Data professional with 2+ years in banking &amp; fintech (real-time Kafka pipelines, TigerGraph AML fraud detection, Streamlit dashboards) and hands-on business operations (RAB/BOQ cost control &amp; AI-assisted invoice automation).</p>
 
-        <div class="hero__meta reveal">
-          <span id="heroLocation">Bandung, Indonesia</span>
-          <a id="heroPhone" href="tel:+6281220261998">+62 81220261998</a>
-          <a id="heroEmail" href="mailto:fadhilrezam@gmail.com">fadhilrezam@gmail.com</a>
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary" data-i18n="hero.ctaProject">View Case Studies</a>
+            <a href="#contact" class="btn btn--outline" data-i18n="hero.ctaContact">Get in Touch</a>
+            <a class="btn btn--outline" data-cv-link href="#" hidden data-i18n="about.downloadCv">Download CV</a>
+          </div>
+
+          <ul class="hero__social" id="heroSocial">
+            <li><a href="https://github.com/fadhilrezam" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/fadhil-reza-maulana" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:fadhilrezam@gmail.com">Email</a></li>
+          </ul>
         </div>
 
-        <div class="hero__cta reveal">
-          <a href="#projects" class="btn btn--primary" data-i18n="hero.ctaProject">View Projects</a>
-          <a href="#contact" class="btn btn--ghost" data-i18n="hero.ctaContact">Get in Touch</a>
+        <div class="hero__stats" id="statsGrid" aria-label="Key highlights">
+          <div class="stat-item">
+            <strong class="stat-item__value">2+ yrs</strong>
+            <p class="stat-item__label">Banking &amp; fintech data experience</p>
+          </div>
+          <div class="stat-item">
+            <strong class="stat-item__value">~6%</strong>
+            <p class="stat-item__label">Monthly transactions flagged (AML)</p>
+          </div>
+          <div class="stat-item">
+            <strong class="stat-item__value">50%</strong>
+            <p class="stat-item__label">Lower data delivery latency</p>
+          </div>
+          <div class="stat-item">
+            <strong class="stat-item__value">&lt; 1 day</strong>
+            <p class="stat-item__label">Billing cycle for 15–50 vehicles</p>
+          </div>
         </div>
-
-        <ul class="hero__social reveal" id="heroSocial">
-          <li><a href="https://github.com/fadhilrezam" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/fadhil-reza-maulana" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="mailto:fadhilrezam@gmail.com">Email</a></li>
-        </ul>
       </div>
-
-      <a href="#highlights" class="hero__scroll">
-        <span data-i18n="hero.scroll">scroll down</span>
-        <span aria-hidden="true">↓</span>
-      </a>
     </section>
 
-    <!-- ================= SEKILAS / HIGHLIGHTS ================= -->
-    <section class="section cases" id="highlights" aria-labelledby="statsHeading">
+    <!-- ================= FEATURED CASE STUDIES & OTHER PROJECTS ================= -->
+    <section class="section projects" id="projects" tabindex="-1">
       <div class="container">
-        <div class="cases__layout">
-          <h2 class="cases__label" id="statsHeading" data-section="statsHeading">At a Glance</h2>
-          <div class="cases__track" id="statsGrid">
-            <article class="stat-card">
-              <div class="stat-card__panel"><span class="stat-card__index">01</span><strong class="stat-card__value">2+</strong></div>
-              <p class="stat-card__label">Years of data experience</p>
+        <div class="section-head">
+          <h2 class="section-head__title" data-section="projectsHeading">Featured Case Studies</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </div>
+        <p class="section-sub" id="projectsSub">Three end-to-end systems with full architecture breakdowns and impact metrics, followed by other analytics &amp; ML builds.</p>
+
+        <div class="cases-grid" id="featuredProjectsGrid">
+          <article class="case-card">
+            <div class="case-card__body">
+              <h3 class="case-card__title"><a href="projects/excel-ai-invoice-reconciliation.html">Excel &amp; AI Invoice Reconciliation Automation</a></h3>
+              <p class="case-card__desc">Formula-driven Excel and AI-assisted RAB/BOQ invoice reconciliation workflow for <strong>15–50 vehicle units</strong> per billing cycle, cutting turnaround from <strong>2–3 days to under 1 day</strong>.</p>
+              <div class="case-card__footer">
+                <div class="case-card__links"><a href="projects/excel-ai-invoice-reconciliation.html">Case Study →</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-card__body">
+              <h3 class="case-card__title"><a href="projects/tigergraph-aml-detection.html">Money Laundering Detection System</a></h3>
+              <p class="case-card__desc">Graph-based suspicious transaction detection system using TigerGraph and GSQL, flagging roughly <strong>6% of monthly transactions</strong> as fraudulent for compliance reporting.</p>
+              <div class="case-card__footer">
+                <div class="case-card__links"><a href="projects/tigergraph-aml-detection.html">Case Study →</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-card__body">
+              <h3 class="case-card__title"><a href="projects/nvidia-stock-prediction-mlflow.html">NVIDIA Stock Price Prediction</a></h3>
+              <p class="case-card__desc">End-to-end NVIDIA stock forecasting pipeline with <strong>MLflow</strong> model versioning, real-time <strong>Streamlit</strong> interface, and <strong>Docker</strong> containerization.</p>
+              <div class="case-card__footer">
+                <div class="case-card__links"><a href="projects/nvidia-stock-prediction-mlflow.html">Case Study →</a></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="other-projects">
+          <h3 class="other-projects__heading" data-section="otherProjectsHeading">Other Projects</h3>
+          <div class="other-projects__grid" id="otherProjectsList">
+            <article class="other-project">
+              <div class="other-project__head">
+                <h4 class="other-project__title">HomeSpot Reporting Dashboard</h4>
+                <span class="other-project__period">Jan 2023 – Jan 2024</span>
+              </div>
+              <p class="other-project__desc">Interactive reporting dashboard tracking website traffic, user engagement, and developer activity built with SQL, Python, and Streamlit.</p>
             </article>
-            <article class="stat-card">
-              <div class="stat-card__panel"><span class="stat-card__index">02</span><strong class="stat-card__value">6%</strong></div>
-              <p class="stat-card__label">Monthly transactions flagged (AML)</p>
+            <article class="other-project">
+              <div class="other-project__head">
+                <h4 class="other-project__title">Airline Passenger Satisfaction</h4>
+                <span class="other-project__period">2022</span>
+              </div>
+              <p class="other-project__desc">Classification model predicting airline passenger satisfaction using Gradient Boosting, reaching <strong>95% accuracy</strong>.</p>
             </article>
-            <article class="stat-card">
-              <div class="stat-card__panel"><span class="stat-card__index">03</span><strong class="stat-card__value">50%</strong></div>
-              <p class="stat-card__label">Lower data delivery latency</p>
+            <article class="other-project">
+              <div class="other-project__head">
+                <h4 class="other-project__title">Rice Plant Disease Detection</h4>
+                <span class="other-project__period">2022</span>
+              </div>
+              <p class="other-project__desc">Web application detecting rice plant diseases using TensorFlow with real-time predictions through a Streamlit interface.</p>
             </article>
-            <article class="stat-card">
-              <div class="stat-card__panel"><span class="stat-card__index">04</span><strong class="stat-card__value">15-50</strong></div>
-              <p class="stat-card__label">Vehicles billed per cycle</p>
+            <article class="other-project">
+              <div class="other-project__head">
+                <h4 class="other-project__title">Telco Customer Churn</h4>
+                <span class="other-project__period">2022</span>
+              </div>
+              <p class="other-project__desc">Telecom customer churn modeling using an Artificial Neural Network (ANN) to identify high-risk customers, with <strong>74% accuracy</strong>.</p>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= PROYEK ================= -->
-    <section class="section projects" id="projects">
+    <!-- ================= EXPERIENCE + EDUCATION & CERTIFICATIONS ================= -->
+    <section class="section" id="experience" tabindex="-1">
       <div class="container">
-        <div class="section-head section-head--right reveal">
-          <span class="section-head__rule" aria-hidden="true"></span>
-          <h2 class="section-head__title" data-section="projectsHeading">Featured Projects</h2>
-        </div>
-        <p class="section-sub" id="projectsSub">Systems and models I built from scratch, from data exploration all the way to deployment.</p>
-        <div class="projects__grid" id="projectsGrid">
-          <article class="project-card">
-            <h3 class="project-card__title"><a href="projects/excel-ai-invoice-reconciliation.html">Excel &amp; AI Invoice Reconciliation Automation</a></h3>
-            <p class="project-card__desc">Formula-driven Excel and AI-assisted RAB/BOQ invoice reconciliation workflow for 15–50 vehicle units per billing cycle, cutting turnaround from 2–3 days to under 1 day.</p>
-            <div class="project-card__links"><a href="projects/excel-ai-invoice-reconciliation.html">Case Study</a></div>
-          </article>
-          <article class="project-card">
-            <h3 class="project-card__title"><a href="projects/nvidia-stock-prediction-mlflow.html">NVIDIA Stock Price Prediction</a></h3>
-            <p class="project-card__desc">An end-to-end solution for predicting NVIDIA stock prices from historical data, with MLflow for model versioning, Streamlit deployment, and Docker containerization.</p>
-            <div class="project-card__links"><a href="projects/nvidia-stock-prediction-mlflow.html">Case Study</a></div>
-          </article>
-          <article class="project-card">
-            <h3 class="project-card__title"><a href="projects/tigergraph-aml-detection.html">Money Laundering Detection System</a></h3>
-            <p class="project-card__desc">A graph-based suspicious transaction detection system using TigerGraph and GSQL, flagging roughly 6% of transactions as fraudulent monthly.</p>
-            <div class="project-card__links"><a href="projects/tigergraph-aml-detection.html">Case Study</a></div>
-          </article>
-          <article class="project-card">
-            <h3 class="project-card__title">HomeSpot Reporting Dashboard</h3>
-            <p class="project-card__desc">An interactive reporting dashboard tracking website traffic, user engagement, and developer activity built with SQL, Python, and Streamlit.</p>
-          </article>
-          <article class="project-card">
-            <h3 class="project-card__title">Rice Plant Disease Detection</h3>
-            <p class="project-card__desc">A web application detecting rice plant diseases using TensorFlow with real-time predictions through Streamlit.</p>
-          </article>
-          <article class="project-card">
-            <h3 class="project-card__title">Airline Passenger Satisfaction</h3>
-            <p class="project-card__desc">A classification model predicting airline passenger satisfaction using Gradient Boosting, reaching 95% accuracy.</p>
-          </article>
-          <article class="project-card">
-            <h3 class="project-card__title">Telco Customer Churn</h3>
-            <p class="project-card__desc">Telecom customer churn modeling using an Artificial Neural Network (ANN) to identify high-risk customers with 74% accuracy.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TENTANG / SKILLS / PENGALAMAN / PENDIDIKAN ================= -->
-    <section class="section about" id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 class="section-head__title" data-section="aboutHeading">Background</h2>
+        <div class="section-head">
+          <h2 class="section-head__title" data-section="experienceHeading">Work Experience</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
         </div>
 
-        <div class="bio">
-          <img class="bio__avatar" src="assets/avatar.svg" alt="Fadhil Reza Maulana" width="198" height="198" loading="lazy" />
-          <div class="bio__content">
-            <h3 class="bio__name" data-brand-name>Fadhil Reza Maulana</h3>
-            <div class="bio__text" id="aboutText">
-              <p class="lead">Data professional with 2 years of experience in banking and fintech (real-time pipelines, dashboards, fraud detection, ML deployment) and hands-on experience since 2025 in project budgeting (RAB), invoice reconciliation, tender documentation, and progress reporting. Combines technical data skills with operational and cost-control knowledge to turn business questions into analytics and decisions.</p>
+        <div class="experience" id="experienceList">
+          <article class="exp-box exp-box--current">
+            <div class="exp-box__head">
+              <h3 class="exp-box__title">Business Operation Specialist</h3>
+              <span class="exp-box__status">Current Role</span>
             </div>
-            <div class="bio__links">
-              <a id="aboutEmail" href="mailto:fadhilrezam@gmail.com">Send Email</a>
-              <a id="cvLink" href="#" hidden data-i18n="about.downloadCv">Download CV</a>
+            <p class="exp-box__meta">Private Contractor · Bandung, Indonesia · Aug 2025 – Present</p>
+            <p class="exp-box__scope">Tender documentation, cost estimation (RAB/BOQ), invoice reconciliation, and progress reporting accelerated with Excel automation and AI.</p>
+          </article>
+          <article class="exp-box">
+            <div class="exp-box__head">
+              <h3 class="exp-box__title">Data Scientist</h3>
+              <span class="exp-box__period-tag">Jun 2022 – Jun 2024</span>
             </div>
+            <p class="exp-box__meta">PT Bringin Inti Teknologi · Jakarta, Indonesia · Jun 2022 – Jun 2024</p>
+            <p class="exp-box__scope">Built real-time data pipelines, graph-based fraud detection, and analytics dashboards for banking and fintech.</p>
+          </article>
+        </div>
+
+        <div class="edu-certs-grid" id="education">
+          <div id="educationList">
+            <article class="edu-card">
+              <p class="edu-card__kicker">Education</p>
+              <h3 class="edu-card__degree">Bachelor of Telecommunication Engineering</h3>
+              <p class="edu-card__school">Telkom University · Bandung, Indonesia</p>
+              <p class="edu-card__detail">GPA: 3.69</p>
+            </article>
+          </div>
+
+          <div id="certificationsList">
+            <article class="certs-panel">
+              <p class="edu-card__kicker">Certifications</p>
+              <ul class="certs-grid">
+                <li class="cert-item"><strong>TigerGraph Associate</strong><span>TigerGraph · 2023</span></li>
+                <li class="cert-item"><strong>Data Science Professional</strong><span>IBM</span></li>
+                <li class="cert-item"><strong>Full Time Data Science</strong><span>Hacktiv8</span></li>
+              </ul>
+            </article>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ================= KEKUATAN UTAMA ================= -->
-    <section class="section" id="skills">
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills" tabindex="-1">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head">
           <h2 class="section-head__title" data-section="skillsHeading">Technical &amp; Operational Skills</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
         </div>
@@ -346,74 +388,49 @@
           </article>
           <article class="tool-card">
             <h3>Business Operations &amp; AI Productivity</h3>
-            <ul class="tool-card__tags"><li>Operations Administration</li><li>Cost Estimation</li><li>Contract Administration</li><li>Invoice Reconciliation</li><li>Tender Documentation</li><li>AI-Assisted Workflow Automation</li></ul>
+            <ul class="tool-card__tags"><li>Operations Administration</li><li>Cost Estimation (RAB / BOQ)</li><li>Contract Administration</li><li>Invoice Reconciliation</li><li>Tender Documentation</li><li>AI-Assisted Workflow Automation</li></ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= PENGALAMAN KERJA ================= -->
-    <section class="section" id="experience">
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about" tabindex="-1">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 class="section-head__title" data-section="experienceHeading">Work Experience</h2>
+        <div class="section-head">
+          <h2 class="section-head__title" data-section="aboutHeading">Background</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
         </div>
-        <div class="experience" id="experienceList">
-          <article class="exp-box">
-            <h3 class="exp-box__title">Business Operation Specialist</h3>
-            <p class="exp-box__meta">Private Contractor · Bandung, Indonesia · Aug 2025 – Present</p>
-            <p class="exp-box__scope">Tender documentation, cost estimation (RAB/BOQ), invoice reconciliation, and progress reporting — accelerated with Excel automation and AI.</p>
-          </article>
-          <article class="exp-box">
-            <h3 class="exp-box__title">Data Scientist</h3>
-            <p class="exp-box__meta">PT Bringin Inti Teknologi · Jakarta, Indonesia · Jun 2022 – Jun 2024</p>
-            <p class="exp-box__scope">Built real-time data pipelines, graph-based fraud detection, and analytics dashboards for banking and fintech.</p>
-          </article>
-          <article class="exp-box exp-box--certs">
-            <h3 class="exp-box__title">Certifications</h3>
-            <ul class="exp-box__list exp-box__list--certs">
-              <li><strong>TigerGraph Associate</strong> — TigerGraph (2023)</li>
-              <li><strong>Data Science Professional</strong> — IBM</li>
-              <li><strong>Full Time Data Science</strong> — Hacktiv8</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ================= PENDIDIKAN ================= -->
-    <section class="section" id="education">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 class="section-head__title" data-section="educationHeading">Education</h2>
-          <span class="section-head__rule" aria-hidden="true"></span>
-        </div>
-        <div class="education" id="educationList">
-          <article class="edu-card">
-            <div class="edu-card__main">
-              <h3 class="edu-card__degree">Bachelor of Telecommunication Engineering</h3>
-              <p class="edu-card__school">Telkom University</p>
+        <div class="bio">
+          <img class="bio__avatar" src="assets/avatar.svg" alt="Fadhil Reza Maulana" width="160" height="160" loading="lazy" />
+          <div class="bio__content">
+            <h3 class="bio__name" data-brand-name>Fadhil Reza Maulana</h3>
+            <div class="bio__text" id="aboutText">
+              <p class="lead">Data professional with 2 years of experience in banking and fintech (real-time pipelines, dashboards, fraud detection, ML deployment) and hands-on experience since 2025 in project budgeting (RAB), invoice reconciliation, tender documentation, and progress reporting. Combines technical data skills with operational and cost-control knowledge to turn business questions into analytics and decisions.</p>
             </div>
-            <p>Bandung, Indonesia · GPA: 3.69</p>
-          </article>
+            <div class="bio__links">
+              <a class="btn btn--primary" id="aboutEmail" href="mailto:fadhilrezam@gmail.com">Send Email</a>
+              <a class="btn btn--outline" data-cv-link href="#" hidden data-i18n="about.downloadCv">Download CV</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= KONTAK ================= -->
-    <section class="section contact" id="contact">
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact" tabindex="-1">
       <div class="container">
-        <div class="contact__head reveal">
+        <div class="contact__head">
           <h2 class="section-head__title" data-section="contactHeading">Let's Work Together</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
         </div>
 
-        <ul class="contact__social" id="contactSocial"></ul>
         <p class="contact__lead" id="contactLead">Open to data analytics, data engineering, and business operations opportunities. Send a message and I'll get back to you within 1–2 business days.</p>
+        <ul class="contact__social" id="contactSocial"></ul>
 
         <div class="contact__grid">
-          <form class="form reveal" id="contactForm" novalidate>
+          <form class="form" id="contactForm" novalidate>
             <div class="form__row">
               <div class="field">
                 <label for="name" data-i18n="contact.name">Name</label>
@@ -436,14 +453,14 @@
             <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
           </form>
 
-          <aside class="contact__aside reveal">
+          <aside class="contact__aside">
             <div class="contact__card">
               <p class="contact__label" data-i18n="contact.orEmail">or email me at</p>
               <a class="contact__mail" id="contactMail" href="mailto:fadhilrezam@gmail.com">fadhilrezam@gmail.com</a>
             </div>
             <div class="contact__card">
               <p class="contact__label" data-i18n="contact.whatsapp">WhatsApp</p>
-              <a class="contact__mail" id="contactWa" href="https://wa.me/6281220261998" target="_blank" rel="noopener">+62 81220261998</a>
+              <a class="contact__mail" id="contactWa" href="https://wa.me/6281220261998" target="_blank" rel="noopener noreferrer">+62 81220261998</a>
             </div>
             <div class="contact__card">
               <p class="contact__label" data-i18n="contact.location">Location</p>
@@ -461,7 +478,7 @@
       <a class="footer__brand" href="#hero" data-brand-initials>FR.</a>
       <div class="footer__meta">
         <p>&copy; <span id="year">2026</span> <span id="footerName">Fadhil Reza Maulana</span>. <span data-i18n="footer.rights">All rights reserved.</span></p>
-        <p class="footer__built" data-i18n="footer.built">Built with HTML, CSS &amp; JavaScript.</p>
+        <p data-i18n="footer.built">Built with HTML, CSS &amp; JavaScript.</p>
       </div>
     </div>
   </footer>
@@ -474,6 +491,7 @@
     // Link file CV (letakkan filenya di folder assets/)
     window.CV_URL = "";
   </script>
+  <script src="assets/js/theme.js" defer></script>
   <script src="assets/data/content.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
